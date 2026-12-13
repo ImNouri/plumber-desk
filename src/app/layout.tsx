@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { AuthGate } from "@/components/auth-gate";
+import { SignOutButton } from "@/components/sign-out-button";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -27,23 +29,26 @@ export default function RootLayout({
                 Plumber Desk
               </span>
             </Link>
-            <nav className="flex items-center gap-1">
-              <Link
-                href="/"
-                className="rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-black/5 hover:text-ink"
-              >
-                Leads
-              </Link>
-              <Link
-                href="/export"
-                className="rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-black/5 hover:text-ink"
-              >
-                Export
-              </Link>
-            </nav>
+            <div className="flex items-center gap-1">
+              <nav className="flex items-center gap-1">
+                <Link
+                  href="/"
+                  className="rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-black/5 hover:text-ink"
+                >
+                  Leads
+                </Link>
+                <Link
+                  href="/export"
+                  className="rounded-md px-3 py-2 text-sm font-medium text-muted hover:bg-black/5 hover:text-ink"
+                >
+                  Export
+                </Link>
+              </nav>
+              <SignOutButton />
+            </div>
           </div>
         </header>
-        {children}
+        <AuthGate>{children}</AuthGate>
       </body>
     </html>
   );
